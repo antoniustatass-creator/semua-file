@@ -1,0 +1,58 @@
+class KamarHotel {
+    constructor(nomorKamar, tipeKamar, harga) {
+        this.nomorKamar = nomorKamar;
+        this.tipeKamar = tipeKamar;
+        this.harga = harga;
+        this.statusKamar = "Kosong";
+    }
+
+    checkIn() {
+        this.statusKamar = "Terisi";
+        console.log(`Kamar ${this.nomorKamar} berhasil check-in.`);
+    }
+
+    checkOut() {
+        this.statusKamar = "Kosong";
+        console.log(`Kamar ${this.nomorKamar} berhasil check-out.`);
+    }
+
+    infoKamar() {
+        console.log(`Nomor Kamar : ${this.nomorKamar}`);
+        console.log(`Tipe Kamar  : ${this.tipeKamar}`);
+        console.log(`Harga       : Rp${this.harga}`);
+        console.log(`Status      : ${this.statusKamar}`);
+        console.log("----------------------------");
+    }
+
+    statusKetersediaan() {
+        console.log(
+            `Kamar ${this.nomorKamar} saat ini ${this.statusKamar}.`
+        );
+    }
+}
+
+// Membuat 3 objek kamar
+const kamar1 = new KamarHotel("101", "Single", 300000);
+const kamar2 = new KamarHotel("202", "Deluxe", 500000);
+const kamar3 = new KamarHotel("303", "Suite", 800000);
+
+// Check-in 2 kamar
+console.log("=== PROSES CHECK-IN ===");
+kamar1.checkIn();
+kamar2.checkIn();
+
+// Check-out 1 kamar
+console.log("\n=== PROSES CHECK-OUT ===");
+kamar1.checkOut();
+
+// Menampilkan info semua kamar
+console.log("\n=== INFORMASI SEMUA KAMAR ===");
+kamar1.infoKamar();
+kamar2.infoKamar();
+kamar3.infoKamar();
+
+// Menampilkan status semua kamar
+console.log("=== STATUS KETERSEDIAAN ===");
+kamar1.statusKetersediaan();
+kamar2.statusKetersediaan();
+kamar3.statusKetersediaan();
